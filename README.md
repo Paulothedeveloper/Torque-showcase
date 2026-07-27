@@ -65,15 +65,15 @@ Duas opções, **sem fidelidade**, com **preço de lançamento** nos 3 primeiros
 
 **No app (logado):**
 
-| Início: comece por aqui | Calculadora de Custo Homem/Hora |
-|---|---|
-| ![Torque: tela de início](assets/app-inicio.png) | ![Torque: calculadora CHH](assets/app-calculadoras.png) |
+| Início: comece por aqui | Calculadora de Custo Homem/Hora | No celular |
+|---|---|---|
+| ![Torque: tela de início](assets/app-inicio.png) | ![Torque: calculadora CHH](assets/app-calculadoras.png) | ![Torque: app no celular](assets/app-mobile.png) |
 
 **Landing (pública):**
 
-| Desktop escuro | Desktop claro | No celular |
-|---|---|---|
-| ![Torque desktop escuro](assets/hero-dark.png) | ![Torque desktop claro](assets/landing-light.png) | ![Torque mobile](assets/landing-mobile.png) |
+| Desktop escuro | Desktop claro | Planos | No celular |
+|---|---|---|---|
+| ![Torque desktop escuro](assets/hero-dark.png) | ![Torque desktop claro](assets/landing-light.png) | ![Torque planos](assets/landing-planos.png) | ![Torque mobile](assets/landing-mobile.png) |
 
 > Identidade **industrial**: hexágono de aço + soquete laranja, faixa hazard, spec cards e tipografia técnica. Tema claro e escuro, contraste WCAG AA nos dois.
 
