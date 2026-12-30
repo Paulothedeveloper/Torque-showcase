@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torque: Sua oficina cobrando certo</title>
+<meta name="description" content="Plataforma para oficina mecânica: custo da hora, preço de serviço, placa e tabela FIPE num lugar só.">
+<link rel="canonical" href="https://paulothedeveloper.github.io/torque-app/">
+<meta property="og:title" content="Torque: Sua oficina cobrando certo">
+<meta property="og:description" content="Plataforma para oficina mecânica: custo da hora, preço de serviço, placa e tabela FIPE num lugar só.">
+<meta property="og:image" content="https://paulothedeveloper.github.io/torque-app/img/og.jpg">
+<meta property="og:url" content="https://paulothedeveloper.github.io/torque-app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E4FF30">
+<link rel="icon" href="img/favicon.svg">
+<link rel="stylesheet" href="motion.css">
+<style>
+@font-face{font-family:"Alca";src:url("fonts/Alca-variavel.ttf") format("truetype");font-weight:400;font-stretch:50% 200%;font-display:swap}
+@font-face{font-family:"Onest";src:url("fonts/Onest.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root{--amarelo:#E4FF30;--azul:#5B23FF;--escuro:#362F4F;--branco:#FFFFFF;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:400;font-size:18px;line-height:1.55;color:var(--escuro);background:var(--amarelo);-webkit-text-size-adjust:100%}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+.alca{font-family:"Alca",Impact,sans-serif;font-weight:400;font-stretch:150%;text-transform:uppercase;line-height:1.05;letter-spacing:.01em;overflow-wrap:anywhere}
+h1.alca{font-size:clamp(28px,4.3vw,60px)}
+h2.alca{font-size:clamp(22px,3.4vw,44px);margin-bottom:.6em}
+h3{font-weight:800;font-size:1.15rem;margin-bottom:.3em}
+.on-dark [data-selecao]{--c:var(--amarelo)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+section{padding:clamp(48px,8vw,104px) 0;position:relative;overflow:hidden}
+.bg-amarelo{background:var(--amarelo)}.bg-branco{background:var(--branco)}.bg-escuro{background:var(--escuro);color:var(--branco)}
+header{background:var(--amarelo);position:sticky;top:0;z-index:20;border-bottom:4px solid var(--escuro)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:76px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand img{width:150px;height:auto}
+nav{display:flex;gap:18px;margin-left:auto;font-weight:700;font-size:.95rem;flex-wrap:wrap}
+nav a{text-decoration:none;border-bottom:3px solid transparent}
+nav a:hover,nav a:focus-visible{border-bottom-color:var(--azul)}
+.btn{display:inline-block;background:var(--azul);color:var(--branco);font-weight:800;text-decoration:none;padding:16px 28px;border:4px solid var(--azul);font-size:1.05rem;cursor:pointer;transition:transform .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--escuro)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:4px solid var(--azul);outline-offset:3px}
+.btn.sm{padding:10px 18px;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--escuro);border-color:var(--escuro)}
+.badge{display:inline-block;font-weight:800;font-size:.8rem;background:var(--escuro);color:var(--branco);padding:2px 8px;vertical-align:middle;margin-left:6px;letter-spacing:.04em}
+.capa .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,64px);align-items:center}
+.capa p.lead{font-size:clamp(18px,2vw,22px);margin:22px 0 28px;font-weight:600;max-width:34em}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.cta-note{font-size:.9rem;font-weight:600;margin-top:14px}
+.capa-shot{position:relative;justify-self:center;width:100%}
+.capa-shot .cursor{position:absolute;width:64px;left:-36px;top:58%}
+
+.capa .wrap>*{position:relative;z-index:1}
+.win{background:var(--escuro);padding:8px;border-radius:18px}
+.win img{border-radius:11px;width:100%;height:auto;background:var(--escuro)}
+.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.cols p+p{margin-top:1em}
+.fact{border:4px solid var(--escuro);padding:24px;background:var(--branco)}
+.fact ul{padding-left:1.1em}
+.gallery{display:flex;gap:22px;overflow-x:auto;padding:14px 4px 28px;scroll-snap-type:x mandatory}
+.gallery figure{flex:0 0 clamp(280px,44vw,520px);scroll-snap-align:start}
+.gallery button{all:unset;cursor:zoom-in;display:block;width:100%}
+.gallery button:focus-visible{outline:4px solid var(--azul);outline-offset:4px}
+.gallery figcaption{margin-top:12px;font-weight:600;font-size:.92rem;color:var(--escuro)}
+.note{font-size:.92rem;font-weight:600;margin-top:6px}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:28px}
+.plan{padding:28px;border:4px solid var(--escuro)}
+.plan.free{background:var(--branco);color:var(--escuro)}
+.plan.pro{background:var(--escuro);color:var(--branco)}
+.plan h3{font-family:"Alca",Impact,sans-serif;font-stretch:150%;text-transform:uppercase;font-weight:400;font-size:1.7rem;margin-bottom:.4em}
+.plan ul{padding-left:1.1em}.plan li{margin:.3em 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
+.card{border:4px solid var(--escuro);padding:22px;background:var(--branco)}
+.card.alt{background:var(--escuro);color:var(--branco)}
+.card p{font-size:.98rem}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.chip{border:4px solid var(--escuro);padding:6px 16px;font-weight:800;background:var(--branco)}
+.on-dark .chip{border-color:var(--amarelo);background:transparent;color:var(--branco)}
+.priv li{margin:.5em 0}
+.priv ul{list-style:none;padding:0}
+.priv li::before{content:"";display:inline-block;width:12px;height:12px;background:var(--amarelo);margin-right:12px}
+.letreiro{font-size:clamp(28px,6vw,64px);margin-top:36px}
+.links{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-weight:700}
+footer{background:var(--escuro);color:var(--branco);padding:36px 0 44px;font-size:.92rem}
+footer .wrap{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+footer img{width:150px}
+footer p{max-width:46em}
+dialog{border:0;background:transparent;padding:0;max-width:min(94vw,1280px);max-height:92vh}
+dialog::backdrop{background:var(--escuro)}
+dialog img{max-height:86vh;width:auto;max-width:100%;margin:0 auto;border:10px solid var(--escuro);border-radius:18px;background:var(--escuro)}
+dialog button{position:fixed;top:14px;right:14px;background:var(--amarelo);color:var(--escuro);border:4px solid var(--escuro);font:800 1rem "Onest",system-ui;padding:8px 14px;cursor:pointer}
+@media (max-width:900px){
+ .capa .wrap,.cols,.plans{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ 
+ nav{display:none}
+ header .wrap{justify-content:space-between}
+ .capa-shot .cursor{left:-10px}
+}
+@media (max-width:560px){
+ body{font-size:17px}
+ .grid{grid-template-columns:1fr}
+ .brand img{width:130px}
+ 
+ .btn{width:100%;text-align:center}
+}
+@media(hover:hover) and (pointer:fine){.mo .capa-shot .cursor{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+@view-transition{navigation:auto}
+.com-fundo{isolation:isolate}.fundo{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.alca{overflow-wrap:normal}h1.alca,h2.alca{line-height:1.22}h1 [data-selecao],h2 [data-selecao]{margin-top:.16em}
+.fatos{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:36px}
+.fatos span{display:block}
+.fatos b{display:block;font-size:1.25rem;font-weight:800;line-height:1.2;margin-bottom:6px}
+.gallery figure.alto{flex-basis:clamp(170px,24vw,300px)}.gallery figure:only-child{flex-basis:min(100%,900px)}
+.duv{display:grid;gap:14px;max-width:860px;interpolate-size:allow-keywords}
+.duv details{border:4px solid var(--escuro);background:var(--branco)}
+.duv summary{list-style:none;cursor:pointer;font-weight:800;padding:16px 56px 16px 20px;position:relative;transition:background .25s var(--ease)}
+.duv summary::-webkit-details-marker{display:none}
+.duv summary:hover{background:var(--amarelo)}.duv summary:active{background:var(--branco)}
+.duv summary:focus-visible{outline:4px solid var(--azul);outline-offset:3px}
+.duv summary::before,.duv summary::after{content:"";position:absolute;right:20px;top:calc(50% - 2px);width:18px;height:4px;background:var(--azul);transition:transform .32s var(--ease)}
+.duv summary::after{transform:rotate(90deg)}.duv [open] summary::after{transform:none}
+.duv details::details-content{height:0;overflow:clip;transition:height .36s var(--ease),content-visibility .36s allow-discrete}
+.duv details[open]::details-content{height:auto}
+.duv p{padding:4px 20px 18px}
+dialog,dialog::backdrop{opacity:0;transition:opacity .28s var(--ease),transform .28s var(--ease),overlay .28s allow-discrete,display .28s allow-discrete}
+dialog{transform:scale(.97)}dialog[open]{opacity:1;transform:none}dialog[open]::backdrop{opacity:1}
+@starting-style{dialog[open]{opacity:0;transform:scale(.97)}dialog[open]::backdrop{opacity:0}}
+footer .pausa{min-height:44px;padding:8px 16px;border:2px solid currentColor;background:none;color:inherit;font:700 1rem/1.2 "Onest",system-ui;cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease)}
+footer .pausa:hover{background:var(--amarelo);color:var(--escuro)}footer .pausa:active{transform:translateY(1px)}
+footer .pausa:focus-visible{outline:4px solid var(--amarelo);outline-offset:3px}
+@media(max-width:900px){.fatos{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.fatos{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.duv summary,.duv summary::before,.duv summary::after,.duv details::details-content,dialog,dialog::backdrop,footer .pausa{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="brand" href="https://paulocodex.com" aria-label="PauloCodex, página inicial"><img src="img/paulocodex-horizontal-escuro.svg" alt="paulocodex" width="150" height="50"></a>
+  <nav aria-label="Seções"><a href="#telas">Telas</a><a href="#recursos">Recursos</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a></nav>
+  <a class="btn sm" href="https://torqueoficina.com.br">Abrir o Torque</a>
+ </div>
+</header>
+<main>
+<section class="bg-amarelo capa" id="topo">
+ <div class="wrap">
+  <div>
+   <h1 class="alca">Sua oficina<br>cobrando <span data-selecao>certo</span></h1>
+   <p class="lead"><b>Torque.</b> O Torque calcula quanto custa a sua hora de trabalho e mostra tempo e preço médio dos serviços, no computador ou no celular.</p>
+   <div class="cta-row"><a class="btn" href="https://torqueoficina.com.br">Abrir o Torque</a><a class="btn ghost" href="#telas">Ver as telas</a></div>
+   <p class="cta-note">A partir de R$&nbsp;97 por mês. Sem fidelidade.</p>
+  </div>
+  <div class="capa-shot">
+   <div class="win" data-cursor="você"><img src="img/telas/01.webp" alt="Página inicial do Torque com a frase Sua oficina cobrando certo" width="1600" height="1000"></div>
+   <img class="cursor" src="img/cursor-azul.svg" alt="" width="64" height="64">
+  </div>
+ </div>
+</section>
+<section class="bg-branco" id="o-que-e">
+ <div class="wrap">
+  <h2 class="alca">O que é o <span data-selecao>Torque</span></h2>
+  <p>Plataforma para oficina mecânica: custo da hora, preço de serviço, placa e tabela FIPE num lugar só.</p>
+  <div class="fatos"><div class="fact" data-reveal="1"><b data-contador="600">Mais de 600 serviços</b><span>Com tempo e preço médio</span></div><div class="fact" data-reveal="2"><b>Custo da sua hora</b><span>Com os seus números</span></div><div class="fact" data-reveal="3"><b>Placa e FIPE</b><span>Identifica o veículo</span></div><div class="fact" data-reveal="4"><b>Sem fidelidade</b><span>Cancele quando quiser</span></div></div>
+ </div>
+</section>
+<section class="bg-amarelo" id="telas">
+ <div class="wrap">
+  <h2 class="alca">Veja de <span data-selecao>perto</span></h2>
+  <p>Toque numa tela para ampliar.</p>
+  <div class="gallery" role="list" tabindex="0" aria-label="Telas do Torque"><figure role="listitem" data-reveal><button type="button" data-src="img/telas/01.webp" data-alt="Página inicial do Torque com a frase Sua oficina cobrando certo" aria-label="Ampliar: Tela principal"><div class="win"><img loading="lazy" src="img/telas/01.webp" alt="Página inicial do Torque com a frase Sua oficina cobrando certo" width="1600" height="1000"></div></button><figcaption>Tela principal</figcaption></figure><figure role="listitem" data-reveal><button type="button" data-src="img/telas/02.webp" data-alt="Calculadora de custo da hora com os campos de gastos e o resultado" aria-label="Ampliar: Custo da hora"><div class="win"><img loading="lazy" src="img/telas/02.webp" alt="Calculadora de custo da hora com os campos de gastos e o resultado" width="1600" height="1000"></div></button><figcaption>Custo da hora</figcaption></figure><figure role="listitem" data-reveal><button type="button" data-src="img/telas/03.webp" data-alt="Calculadora de custo por hora com os cinco campos e o resultado" aria-label="Ampliar: Calculadora rápida"><div class="win"><img loading="lazy" src="img/telas/03.webp" alt="Calculadora de custo por hora com os cinco campos e o resultado" width="1600" height="1000"></div></button><figcaption>Calculadora rápida</figcaption></figure><figure role="listitem" data-reveal class=alto><button type="button" data-src="img/telas/04.webp" data-alt="Tela inicial do Torque no celular" aria-label="Ampliar: No celular"><div class="win"><img loading="lazy" src="img/telas/04.webp" alt="Tela inicial do Torque no celular" width="780" height="1688"></div></button><figcaption>No celular</figcaption></figure></div>
+  <p class="note">Telas do próprio programa. Versões novas podem ter pequenas diferenças.</p>
+ </div>
+</section>
+<section class="bg-branco" id="recursos">
+ <div class="wrap">
+  <h2 class="alca">O que ele <span data-selecao>faz</span></h2>
+  <div class="grid"><div class="card" data-reveal><h3>Descubra o preço da sua hora</h3><p>Informe aluguel, energia, salários e horas trabalhadas. O Torque mostra quanto cobrar para ter lucro.</p></div><div class="card" data-reveal><h3>Consultar</h3><p>Veja tempo padrão e preço médio por serviço e por veículo.</p></div><div class="card" data-reveal><h3>Identificar</h3><p>Busque pela placa e confira o modelo antes de orçar.</p></div><div class="card alt" data-reveal><h3>Planejar</h3><p>Calcule meta, lucro real e custo fixo do mês.</p></div><div class="card" data-reveal><h3>Levar no celular</h3><p>Instale pelo navegador e use dentro da oficina.</p></div></div>
+ </div>
+</section>
+<section class="bg-amarelo" id="preco">
+ <div class="wrap">
+  <h2 class="alca">Preço e <span data-selecao>acesso</span></h2>
+  <div class="plans">
+   <div class="plan free" data-reveal data-cursor="preço"><h3>A partir de R$&nbsp;97 por mês</h3><p>Sem fidelidade.</p><p style="margin-top:20px"><a class="btn" href="https://torqueoficina.com.br">Abrir o Torque</a></p></div>
+   <div class="plan pro" data-reveal="2" data-cursor="acesso"><h3>O que precisa</h3><p>Navegador atualizado no computador ou no celular. Preços e planos ficam no site do Torque.</p></div>
+  </div>
+ </div>
+</section>
+<section class="bg-branco" id="duvidas">
+ <div class="wrap">
+  <h2 class="alca">Dúvidas <span data-selecao>comuns</span></h2>
+  <div class="duv"><details><summary>Serve para oficina pequena?</summary><p>Sim. A conta parte dos seus gastos, então vale para quem trabalha sozinho ou com equipe.</p></details><details><summary>Já tem ordem de serviço e estoque?</summary><p>Ainda não. O que está no ar hoje são as calculadoras e as consultas.</p></details></div>
+ </div>
+</section>
+<section class="bg-amarelo final">
+ <div class="wrap">
+  <h2 class="alca">Sua oficina cobrando <span data-selecao>certo</span></h2>
+  <div class="cta-row"><a class="btn" href="https://torqueoficina.com.br">Abrir o Torque</a></div>
+  <div class="alca letreiro" data-letreiro><span>CUSTO DA HORA · SERVIÇOS · PLACA · FIPE · LUCRO · </span><span aria-hidden="true">CUSTO DA HORA · SERVIÇOS · PLACA · FIPE · LUCRO · </span></div>
+  <div class="links"><a href="https://paulocodex.com/torque">Página no paulocodex.com</a><a href="https://github.com/Paulothedeveloper/torque-app">Vitrine no GitHub</a><a href="mailto:contato@paulocodex.com">contato@paulocodex.com</a></div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap">
+  <img src="img/paulocodex-horizontal-branco.svg" alt="paulocodex" width="150" height="50">
+  <p>Vitrine do Torque: só imagens e informações, sem código-fonte.</p>
+  <button type="button" class="pausa" data-fundo hidden>Pausar animação</button>
+ </div>
+</footer>
+<dialog id="zoom" aria-label="Tela ampliada"><button type="button" id="fechar">Fechar</button><img alt="" id="zoomimg"></dialog>
+<script src="motion.js" defer></script>
+<script type="module">
+import { liga } from './fundo.js';
+const s = (q) => document.querySelector(q);
+liga(s('.capa'), 'onda', '--azul', 'h1,.lead,.cta-row,.cta-note,.capa-shot');
+liga(s('.final'), 'anel', '--azul', 'h2,.cta-row,.letreiro,.links,.mo-pausa', '.btn');
+const d = s('#zoom'), i = s('#zoomimg');
+document.querySelectorAll('.gallery button').forEach((b) => b.addEventListener('click', () => { i.src = b.dataset.src; i.alt = b.dataset.alt; d.showModal(); }));
+s('#fechar').addEventListener('click', () => d.close());
+d.addEventListener('click', (ev) => { if (ev.target === d || ev.target === i) d.close(); });
+</script>
+</body>
+</html>
