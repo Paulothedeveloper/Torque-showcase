@@ -1,8 +1,8 @@
 <div align="center">
 
-<a href="https://paulothedeveloper.github.io/torque-app/"><img src="assets/banner-motion.gif" alt="Torque: Sua oficina cobrando certo" width="880" /></a>
+<a href="https://paulothedeveloper.github.io/Torque-showcase/"><img src="assets/banner-motion.gif" alt="Torque: Sua oficina cobrando certo" width="880" /></a>
 
-**[Ver a vitrine animada](https://paulothedeveloper.github.io/torque-app/)**
+**[Ver a vitrine animada](https://paulothedeveloper.github.io/Torque-showcase/)**
 
 </div>
 
